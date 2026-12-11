@@ -1,0 +1,31 @@
+---
+layout: default
+title: projects
+---
+<section class="sec" id="projects" aria-labelledby="projects-h">
+  <h1 id="projects-h">projects</h1>
+  <p class="sub">things i build outside work.</p>
+  <div class="cards">
+{%- for p in site.data.projects %}
+    <article class="card">
+      {%- if p.image %}
+      <figure class="still"><img src="{{ p.image | relative_url }}" alt="{{ p.alt }}" loading="lazy" decoding="async"></figure>
+      {%- endif %}
+      <h3>{% if p.writeup %}<a href="{{ p.writeup | relative_url }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+      <p class="what">{{ p.what }}{% if p.year %}, {{ p.year }}{% endif %}</p>
+      <p class="text">{{ p.text }}</p>
+      {%- if p.state %}
+      <p class="state">{{ p.state }}</p>
+      {%- endif %}
+      <p class="tags">{{ p.tags }}</p>
+      {%- if p.writeup or p.github or p.site %}
+      <p class="go">
+        {%- if p.writeup %}<a href="{{ p.writeup | relative_url }}">write-up</a>{% endif %}
+        {%- if p.github %}<a href="{{ p.github }}">github</a>{% endif %}
+        {%- if p.site %}<a href="{{ p.site }}">website</a>{% endif %}
+      </p>
+      {%- endif %}
+    </article>
+{%- endfor %}
+  </div>
+</section>

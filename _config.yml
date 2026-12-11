@@ -1,0 +1,34 @@
+# Site settings. Once a custom domain is set up, change `url` here and add a CNAME file with the domain.
+title: pedro delgado
+tagline: machine learning engineer
+description: >-
+  Machine learning engineer at Bosch in Braga, Portugal. Work history,
+  project write-ups and contact details.
+url: "https://pedropdelgado.github.io"
+baseurl: ""
+lang: en
+author:
+  name: Pedro Delgado
+  url: "https://pedropdelgado.github.io"
+social:
+  name: Pedro Delgado
+  links:
+    - https://www.linkedin.com/in/pedro-delgado-pd98
+    - https://github.com/PedroPDelgado
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+permalink: pretty
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .jekyll-cache

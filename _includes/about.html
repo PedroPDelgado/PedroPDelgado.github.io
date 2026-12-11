@@ -1,0 +1,14 @@
+  <aside class="about" aria-label="pedro delgado">
+    <div class="about-in">
+      <div class="who">
+        <p class="name">pedro delgado</p>
+        <p class="role">machine learning engineer at bosch, in braga</p>
+      </div>
+      <nav class="nav" aria-label="sections">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.layout == 'project' %} aria-current="page"{% endif %}>projects</a>
+        <a href="{{ '/career/' | relative_url }}"{% if page.url == '/career/' %} aria-current="page"{% endif %}>career</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>about</a>
+      </nav>
+{% include links.html %}
+    </div>
+  </aside>

@@ -1,0 +1,18 @@
+# One card per entry on the home page, in the order shown. Write in lower case,
+# keeping acronyms and code as they are.
+# Optional keys:
+#   year, state (a short status),
+#   writeup (site path), github (repo URL), site (live URL),
+#   image (path under /assets/img/, shown as a grainy 2.39:1 still) with alt.
+
+- name: zap
+  what: an iptv client for my LG TV
+  year: 2026
+  tags: typescript · webOS · MSE
+  text: >-
+    i built it because the iptv apps i tried on my LG G5 kept crashing and buffering.
+    a web worker repackages live MPEG-TS as fMP4 so the TV's hardware decoder can take it.
+    broadcast channels start in 1.0 s, against 1.9 s in the TV's own player.
+  state: in personal daily use
+  writeup: /projects/webos-iptv/
+

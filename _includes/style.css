@@ -1,0 +1,132 @@
+/* VOICE   laid-back, lower case, plain
+   IDEA    a film title card: a dark side panel with the name in a warm italic serif,
+           warm paper with a little grain
+   TYPE    system fonts only, so no font file is downloaded
+   PANEL   who (text), sections (nav), contact (underlined links); always on screen
+   IMAGES  .still crops to 2.39:1 and adds grain */
+:root{color-scheme:light dark;
+--paper:light-dark(#f3f0ea,#121110);
+--card:light-dark(#faf8f4,#1a1917);
+--ink:light-dark(#191816,#ebe7df);
+--soft:light-dark(#69655d,#9c978d);
+--line:light-dark(#d9d4ca,#2e2b27);
+--panel:light-dark(#141311,#0a0908);
+--panel-ink:#ece8e0;
+--panel-soft:#a29d93;
+--gold:#e9b949;
+--serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.7 .7 .7 0 -.55 .7 .7 .7 0 -.55 .7 .7 .7 0 -.55 0 0 0 0 .09'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grain),var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
+p{margin:0}
+
+/* shell: panel beside the page */
+.shell{display:flex;align-items:flex-start;min-height:100vh}
+.main{flex:1;min-width:0;max-width:52rem;margin:0 auto;padding:28px clamp(20px,5vw,64px) 48px}
+.about{flex:0 0 19rem;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--grain),var(--panel);color:var(--panel-ink)}
+.about-in{display:flex;flex-direction:column;gap:40px;min-height:100%;padding:48px 32px 32px}
+
+/* panel, top: who, as plain text */
+.name{text-decoration:none;font:italic 700 clamp(34px,3.4vw,40px)/1.02 var(--serif);color:var(--gold);letter-spacing:-.01em}
+.role{margin-top:12px;font-size:15px;line-height:1.5;color:var(--panel-soft)}
+
+/* panel, middle: sections, one per line; the page you are on is gold */
+.nav{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:500 18px/1.4 var(--sans)}
+.nav a{position:relative;padding:5px 0;text-decoration:none;color:var(--panel-ink)}
+.nav a:hover{color:var(--gold)}
+.nav a[aria-current]{color:var(--gold)}
+
+/* panel, bottom: ways to reach me, underlined so they read as links */
+.contact{margin-top:auto}
+.links{display:flex;flex-wrap:wrap;gap:0 16px;margin:0;padding:0;list-style:none;font-size:15px}
+.links a{display:inline-block;padding-block:5px;text-decoration-color:color-mix(in srgb,currentColor 50%,transparent)}
+
+/* sections */
+.sec{margin-top:clamp(40px,7vw,72px)}
+.sec h1{margin:0;font:italic 700 clamp(30px,4vw,38px)/1.1 var(--serif);letter-spacing:-.01em}
+.sub{margin-top:6px;color:var(--soft)}
+
+/* project cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:16px;margin-top:24px}
+.card{display:flex;flex-direction:column;gap:8px;padding:20px 20px 18px;background:var(--card);border:1px solid var(--line);border-radius:3px}
+.card h3{margin:0;font:italic 700 23px/1.2 var(--serif)}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.what{margin-top:-4px;color:var(--soft);font-size:15px}
+.text{font-size:15.5px;line-height:1.6}
+.tags{margin-top:auto;padding-top:6px;font:12.5px/1.6 var(--mono);color:var(--soft)}
+.go{display:flex;gap:16px;font:13.5px/1.6 var(--mono)}
+.go a{padding-block:4px}
+.state{font:13px/1.6 var(--mono);color:var(--soft)}
+.code{font:13px/1.6 var(--mono)}
+
+/* stills: wide crop, a little grain */
+.still{position:relative;margin:-20px -20px 6px;aspect-ratio:2.39/1;overflow:hidden;background:#000;border-radius:2px 2px 0 0}
+.still img{display:block;width:100%;height:100%;object-fit:cover;filter:contrast(1.06) saturate(.82)}
+.still::after{content:"";position:absolute;inset:0;background:var(--grain);background-size:120px;mix-blend-mode:overlay;opacity:.9}
+
+/* career */
+.org{margin:36px 0 10px;font:600 17px/1.4 var(--sans)}
+.org span{display:block;font:13px/1.6 var(--mono);color:var(--soft);font-weight:400}
+.sec h1+.org{margin-top:24px}
+.rows{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:0 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.when{font:13px/1.95 var(--mono);color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.row b{font-weight:600}
+.row p{margin-top:2px}
+.row .code{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:6px}
+.row p+p{margin-top:8px}
+.row .code+.papers,.row p+.code{margin-top:8px}
+/* papers sit inside the project they came from, behind a thin rule */
+.row .label{margin-top:14px;font-size:14px;color:var(--soft)}
+.papers{margin:6px 0 2px;padding:0 0 0 14px;list-style:none;border-left:1px solid var(--line);font-size:15px;line-height:1.5}
+.papers li+li{margin-top:10px}
+.papers b{font-weight:500}
+.papers span{display:block;color:var(--soft);font-size:14px}
+/* footer: only on phones, where the panel has no room for the contact links */
+.foot{display:none;margin-top:64px}
+
+/* write-ups */
+.post{max-width:40rem;margin-top:clamp(32px,6vw,56px)}
+.post h1{margin:0;font:italic 700 clamp(32px,5vw,44px)/1.08 var(--serif);letter-spacing:-.01em}
+.post h1+p{margin-top:24px}
+.meta{margin:12px 0 36px;font:13px/1.6 var(--mono);color:var(--soft)}
+.post p,.post ul,.post ol,.post pre,.post table,.post blockquote{margin:0 0 1.15em}
+.post p,.post li{line-height:1.7}
+.post li{margin-bottom:.4em}
+.post h2{margin:52px 0 14px;font:italic 700 27px/1.2 var(--serif)}
+.post h3{margin:32px 0 8px;font:600 18px/1.4 var(--sans)}
+.post code{font:.86em/1.5 var(--mono);overflow-wrap:anywhere}
+.post pre{padding:14px 16px;border-radius:3px;background:var(--card);border:1px solid var(--line);overflow-x:auto}
+.post pre code{font-size:14px;overflow-wrap:normal}
+.post img{max-width:100%;height:auto}
+.post figure{margin:32px 0}
+.post figcaption{margin-top:8px;color:var(--soft);font-size:15px}
+.post table{display:block;overflow-x:auto;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.post th,.post td{padding:7px 18px 7px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.post th{font-weight:600}
+.post blockquote{padding-left:16px;border-left:2px solid var(--line);color:var(--soft)}
+.highlight .c,.highlight .c1,.highlight .cm{color:var(--soft);font-style:italic}
+
+/* phones: the panel sits on top of the page instead of beside it */
+@media (max-width:820px){
+.shell{display:block}
+.about{position:sticky;top:0;z-index:1;height:auto}
+.about-in{flex-direction:row;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 16px;min-height:0;padding:10px 20px}
+.name{font-size:20px}
+.about .role,.about .contact{display:none}
+.nav{flex-direction:row;gap:0 14px;font-size:15px}
+.nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:6px}
+.foot{display:block}
+.foot .contact{color:var(--ink)}
+.foot .links{font-family:var(--sans)}
+.main{padding:20px 20px 40px}
+.row{grid-template-columns:minmax(0,1fr);gap:2px}
+.when{line-height:1.6}
+}
